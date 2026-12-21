@@ -42,19 +42,21 @@
             }
             
             function renderCount () {
-            let count = 0;
-            if (avg > 1.5) {
-                count++;
-                console.log("Count:", count);
+                let count = 0;
+                if (avg > 1.5) {
+                    count++;
+                    console.log("Count:", count);
 
-    
-            }
-            return count;
+        
+                }
+                return count;
 
             }
             
+
+            let sum  = 0
             if (values.length > 10) {
-                let sum = 0
+                
                 for(let i = values.length - 10; i < values.length; i++) {
                     sum += values[i]
                 }

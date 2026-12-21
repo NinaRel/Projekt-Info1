@@ -14,7 +14,10 @@
     <button onclick="requestMotionPermission()">
         Start Step Counter
     </button>
+    <button onclick="printCount()">Stop Step Counter</button>
+    <div class="result" style="white-space: pre;">
 
+    </div>
 
 
     <script>
@@ -34,10 +37,22 @@
         }
 
 
+
+
+
         let values = []
         let smooth = []
 
         //window.addEventListener("devicemotion", handleMotion)
+
+        function printCount() {
+            for (let x of smooth) {
+                console.log(x);
+                document.querySelector(".result").innerHTML += x + "\n";
+            }
+            navigator.clipboard.writeText(document.querySelector(".result").textContent);
+            window.removeEventListener('devicemotion', handleMotion);
+        }
 
         function handleMotion(event) {
             const acceleration = event.acceleration;
@@ -81,27 +96,12 @@
             }
 
 
-            let sum = 0
-            if (values.length > 10) {
-
-                for (let i = values.length - 10; i < values.length; i++) {
-                    sum += values[i]
-                }
-                return sum / 10;
-
-            }
-            console.log(sum);
-
-
-
-
-
-
             const dataDiv = document.querySelector(".data");
             dataDiv.innerHTML = `
                 <p>X: ${acceleration.x}</p>
                 <p>Y: ${acceleration.y}</p>
                 <p>Z: ${acceleration.z}</p>
+
             `;
         }
     </script>

@@ -1,21 +1,47 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Meine Webseite</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Webseite</title>
 </head>
+
 <body>
-	<h1>Step Counter</h1>
+    <h1>Step Counter</h1>
     <div class="data"></div>
     <div id="data"></div>
+    <button onclick="requestMotionPermission()">
+        Start Step Counter
+    </button>
+
+
     <script>
+        function requestMotionPermission() {
+            console.log("Requesting permission for device motion events...");
+            if (typeof DeviceMotionEvent.requestPermission === 'function') {
+                DeviceMotionEvent.requestPermission().then((response) => {
+                    if (response === 'granted') {
+                        window.addEventListener('devicemotion', handleMotion);
+                    } else {
+                        alert('Permission denied for device motion events.')
+
+                    }
+                })
+            }
+
+        }
+
 
         let values = []
         let smooth = []
 
-        window.addEventListener("devicemotion", (event) => {
+        //window.addEventListener("devicemotion", handleMotion)
+
+        function handleMotion(event) {
             const acceleration = event.acceleration;
+
+
 
             if (!acceleration) return;
 
@@ -31,51 +57,43 @@
             console.log("Average acceleration:" + avg);
             values.push(avg);
 
-            data.innerHTML = smooth.slice(-20).map(v => "#".repeat(Math.round(40*v))).join("<br>");
+            data.innerHTML = smooth.slice(-20).map(v => "#".repeat(Math.round(40 * v))).join("<br>");
 
             if (values.length > 10) {
                 let sum = 0
-                for(let i = values.length - 10; i < values.length; i++) {
+                for (let i = values.length - 10; i < values.length; i++) {
                     sum += values[i]
                 }
                 smooth.push(sum / 10);
             }
-            
-            function renderCount () {
+
+            function renderCount() {
                 let count = 0;
                 if (avg > 1.5) {
                     count++;
                     console.log("Count:", count);
 
-        
+
                 }
                 return count;
 
             }
-            
 
-            let sum  = 0
+
+            let sum = 0
             if (values.length > 10) {
-                
-                for(let i = values.length - 10; i < values.length; i++) {
+
+                for (let i = values.length - 10; i < values.length; i++) {
                     sum += values[i]
                 }
                 return sum / 10;
 
             }
-            console.log (sum);
-
-              
-
-
-            
-        
+            console.log(sum);
 
 
 
 
-
-        
 
 
             const dataDiv = document.querySelector(".data");
@@ -84,7 +102,8 @@
                 <p>Y: ${acceleration.y}</p>
                 <p>Z: ${acceleration.z}</p>
             `;
-            });
+        }
     </script>
 </body>
+
 </html>
